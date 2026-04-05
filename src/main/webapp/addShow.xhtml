@@ -1,0 +1,62 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core">
+
+<ui:composition template="/WEB-INF/templates/BasicTemplate.xhtml">
+	<ui:define name="content">
+
+		<div class="formBox">
+
+			<h:form enctype="multipart/form-data">
+				<h2>Add new show</h2>
+
+				<h:outputLabel value="Title : " />
+				<h:inputText value="#{showBean.newShow.name}" />
+
+				<br />
+				<br />
+
+				<h:outputLabel value="Publication Year : " />
+
+				<h:inputText id="publicationYear"
+					value="#{showBean.newShow.publicationYear}">
+					<f:validateLongRange minimum="1900" maximum="2100" />
+				</h:inputText>
+				<h:message for="publicationYear" style="color:red;" />
+
+				<br />
+				<br />
+
+				<h:outputLabel value="Minimal Age : " />
+				<h:inputText value="#{showBean.newShow.minimalAge}">
+					<f:validateLongRange minimum="0" maximum="150" />
+				</h:inputText>
+				<h:message for="minimalAge" style="color:red;" />
+
+				<br />
+				<br />
+
+				<h:outputLabel value="Categories : " />
+
+				<h:selectManyCheckbox value="#{showBean.selectedCategoryIds}">
+					<f:selectItems value="#{showBean.categorySelectItems}" />
+				</h:selectManyCheckbox>
+
+				<br></br>
+
+				<h:commandButton value="Save" action="#{showBean.saveShow}" />
+			</h:form>
+
+			<h:form>
+				<h:commandButton value="Back to the catalog" action="welcome" />
+			</h:form>
+
+		</div>
+
+	</ui:define>
+</ui:composition>
+</html>

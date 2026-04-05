@@ -1,0 +1,92 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
+    "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://java.sun.com/jsf/facelets"
+	xmlns:h="http://java.sun.com/jsf/html"
+	xmlns:f="http://java.sun.com/jsf/core">
+
+<ui:composition template="/WEB-INF/templates/BasicTemplate.xhtml">
+	<ui:define name="content">
+
+		<h:form>
+
+			<div class="formBox">
+
+				<div
+					style="display: flex; justify-content: flex-start; align-items: center; gap: 20px;">
+
+					<h:inputText id="searchInput" value="#{showBean.searchText}">
+						<f:passThroughAttribute name="placeholder" value="Search a show" />
+						<f:ajax event="keyup" listener="#{showBean.filterShows}"
+							render="showTable" />
+					</h:inputText>
+
+					<div>
+						<h:outputLabel value="Category : " for="categorySelect" />
+						<h:selectOneMenu id="categorySelect"
+							value="#{showBean.selectedCategory}">
+							<f:selectItem itemLabel="-- All --" itemValue="" />
+							<f:selectItems value="#{showBean.categoryNames}" />
+							<f:ajax listener="#{showBean.filterShows}" render="showTable" />
+						</h:selectOneMenu>
+					</div>
+
+					<h:panelGroup rendered="#{request.isUserInRole('admin')}">
+						<h:commandButton value="Add a show" action="addShow" />
+					</h:panelGroup>
+					<h:panelGroup rendered="#{request.isUserInRole('admin')}">
+						<h:commandButton value="Show history" action="history" />
+					</h:panelGroup>
+				</div>
+
+				<br></br>
+
+			</div>
+			<br></br>
+
+			<h:dataTable style="background-color: white;" id="showTable"
+				value="#{showBean.shows}" var="show" border="1" cellpadding="10">
+				<h:column>
+					<f:facet name="header">Image</f:facet>
+					<h:graphicImage value="#{show.imageLink}" width="200" height="auto" />
+				</h:column>
+				<h:column>
+					<f:facet name="header">Title</f:facet>
+					<h:outputText value="#{show.name}" />
+				</h:column>
+				<h:column>
+					<f:facet name="header">Categories</f:facet>
+					<h:outputText value="#{show.categoryNames}" />
+				</h:column>
+				<h:column>
+					<f:facet name="header">Minimal age</f:facet>
+					<h:outputText value="#{show.minimalAge}" />
+				</h:column>
+				<h:column>
+					<f:facet name="header">Publication year</f:facet>
+					<h:outputText value="#{show.publicationYear}" />
+				</h:column>
+				<h:column>
+					<f:facet name="header">Seasons</f:facet>
+					<h:outputText value="#{showBean.seasonEpisodeSummary(show)}"
+						escape="false" style="white-space: pre-line;" />
+				</h:column>
+				<h:column rendered="#{request.isUserInRole('admin')}">
+					<f:facet name="header">Actions</f:facet>
+					<h:panelGroup rendered="#{request.isUserInRole('admin')}">
+						<h:commandButton style="background-color:red" value="X"
+							action="#{showBean.deleteSelectedShow}"
+							onclick="return confirm('Delete show ?')">
+							<f:setPropertyActionListener target="#{showBean.selectedShow}"
+								value="#{show}" />
+						</h:commandButton>
+					</h:panelGroup>
+				</h:column>
+			</h:dataTable>
+
+		</h:form>
+
+	</ui:define>
+</ui:composition>
+</html>

@@ -1,0 +1,10 @@
+ch\hevs\bankservice\CatalogBean.class
+ch\hevs\businessobject\Season.class
+ch\hevs\bankservice\AdminCatalogBean.class
+ch\hevs\businessobject\Episode.class
+ch\hevs\managedbeans\ShowBean.class
+ch\hevs\bankservice\Catalog.class
+ch\hevs\businessobject\Show.class
+ch\hevs\bankservice\AdminCatalog.class
+ch\hevs\exception\CatalogException.class
+ch\hevs\businessobject\Category.class
